@@ -1,0 +1,3 @@
+import React,{useState} from 'react'
+import NumberFlow from '@number-flow/react'
+export default function Numbers(){const [n,set]=useState(24860.5);return <div className="card demo"><p>本月销售额 · 示例</p><NumberFlow value={n} locales="zh-CN" format={{style:'currency',currency:'CNY'}}/><div className="wrap"><button className="btn" onClick={()=>set(Math.max(0,n-100))}>− 100</button><button className="btn primary" onClick={()=>set(Math.round(Math.random()*1e7)/100)}>随机</button><button className="btn" onClick={()=>set(n+100)}>+ 100</button></div></div>}

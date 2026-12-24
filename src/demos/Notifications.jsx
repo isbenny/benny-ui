@@ -1,0 +1,3 @@
+import React from 'react'
+import {toast} from 'sonner'
+export default function Notifications(){return <div className="card demo"><h2>消息反馈</h2><p>选择一种操作结果</p><div className="wrap"><button className="btn" onClick={()=>toast.success('草稿已保存')}>成功</button><button className="btn" onClick={()=>toast.info('收到一条新消息')}>通知</button><button className="btn" onClick={()=>toast.error('导入失败，请检查文件格式')}>错误</button><button className="btn" onClick={()=>toast.promise(new Promise(r=>setTimeout(r,1200)),{loading:'生成中…',success:'预览已生成'})}>加载</button></div></div>}
