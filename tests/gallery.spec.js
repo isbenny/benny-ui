@@ -8,6 +8,7 @@ test('component gallery, multi-select, custom prompt and mobile',async({page})=>
  const list=page.locator('aside .row button')
  await expect(list).toHaveCount(11)
  await expect(page.locator('.board')).toBeVisible()
+ await page.screenshot({path:'dist/preview.png',animations:'disabled'})
  await page.getByLabel('统计周期').selectOption('1')
  await list.nth(1).click();await btn('成功').click()
  await expect(page.getByText('草稿已保存')).toBeVisible()
@@ -44,6 +45,7 @@ test('component gallery, multi-select, custom prompt and mobile',async({page})=>
  for(let i=0;i<11;i++){
   await btn('下一个组件').click()
   await expect(page.locator('.preview .card')).toBeVisible()
+  if(i===0)await page.screenshot({path:'dist/mobile.png',animations:'disabled'})
   expect(await page.locator('main').evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(1)
  }
  expect(errors).toEqual([])

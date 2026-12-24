@@ -36,7 +36,7 @@ function App(){
  useEffect(()=>{try{localStorage.setItem(key,JSON.stringify(ids))}catch{}},[ids])
  useEffect(()=>{
  const change=()=>setActive(current())
- const focus=e=>{if(e.key==='/'&&!document.querySelector('dialog[open]')&&!e.target.closest('input,textarea,select,[contenteditable]')){e.preventDefault();if(matchMedia('(max-width:800px)').matches)setMode('pick');requestAnimationFrame(()=>document.querySelector('dialog input[type=search], aside input[type=search]')?.focus())}}
+ const focus=e=>{if(e.key==='/'&&!document.querySelector('dialog[open]')&&!e.target.closest('input,textarea,select,[contenteditable]')){e.preventDefault();if(matchMedia('(max-width:800px)').matches)setMode('pick');requestAnimationFrame(()=>(document.querySelector('dialog input[type=search]')||document.querySelector('aside input[type=search]'))?.focus())}}
  addEventListener('hashchange',change);addEventListener('keydown',focus)
  return ()=>{removeEventListener('hashchange',change);removeEventListener('keydown',focus)}
  },[])
