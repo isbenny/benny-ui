@@ -1,12 +1,16 @@
-# Benny UI · 组件实验室
+[![Benny UI · 打开在线体验](media/title.svg)](https://isbenny.github.io/benny-ui/)
 
-[打开组件实验室](https://isbenny.github.io/benny-ui/) · [查看原始组件索引](./Benny-UI-Index.md) · [选择与提示词规则](./src/catalog.js)
+# 先试组件，再把页面需求交给 AI
 
-在浏览器里试用 11 个 React 组件与布局示例，勾选喜欢的交互，生成可直接交给 AI 编程助手的中文页面需求。
+想让 AI 写出能筛选日期、跨页勾选、展示趋势的后台？在 **Benny UI** 里试用 11 个 React 组件与布局示例，勾选需要的交互，复制包含包名、参考链接和验收条件的提示词。
 
-[![Benny UI 组件实验室桌面预览](https://raw.githubusercontent.com/isbenny/benny-ui/gh-pages/preview.png)](https://isbenny.github.io/benny-ui/)
+[**在线体验 ↗**](https://isbenny.github.io/benny-ui/)　·　[试试数据表格](https://isbenny.github.io/benny-ui/#09)　·　[组件索引](Benny-UI-Index.md)　·　[提示词规则](src/catalog.js)
 
-[手机预览图](https://raw.githubusercontent.com/isbenny/benny-ui/gh-pages/mobile.png) · [自动化验收](https://github.com/isbenny/benny-ui/actions/workflows/pages.yml)
+[![Benny UI 桌面截图，左侧挑选组件，中间操作看板，底部编辑需求并复制提示词](https://raw.githubusercontent.com/isbenny/benny-ui/gh-pages/preview.png)](https://isbenny.github.io/benny-ui/)
+
+**先试一个运营看板**　选「后台布局」「日期选择」「数据表格」，把用途改成「按日期查看各班到课率」，复制后检查提示词里有哪些组件和交互要求。
+
+[手机界面](https://raw.githubusercontent.com/isbenny/benny-ui/gh-pages/mobile.png) · [2,048 种选择组合测试](tests/catalog.test.mjs) · [构建与验收](https://github.com/isbenny/benny-ui/actions/workflows/pages.yml)
 
 ## 如何使用
 
@@ -54,3 +58,9 @@ npm run preview
 ## 来源
 
 00 采用原创图表，计数动效改编自 [BoardUI 免费开源看板](https://github.com/BoardUI/boardui)，保留 [MIT 声明](./public/BoardUI-LICENSE.txt)。01–10 使用各上游 React 包，来源见[索引](./Benny-UI-Index.md)。各组件的代码和商标归原作者或权利人所有。
+
+## 想加入其他组件？
+
+[推荐一个组件](https://github.com/isbenny/benny-ui/issues/new)时，带上项目链接、希望预览的交互和使用场景。如果你经常给 AI 写页面需求，欢迎点 **Star** 收藏这个选型工具。
+
+[更多作品](https://github.com/isbenny) · React component playground and prompt builder for AI coding assistants.
