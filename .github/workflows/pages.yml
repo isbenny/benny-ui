@@ -2,6 +2,7 @@ name: Publish Benny UI
 on:
   push:
     branches: [main]
+    paths-ignore: ['**.md']
   workflow_dispatch:
 
 permissions:
@@ -22,6 +23,10 @@ jobs:
           node-version: 24
       - run: |
           if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
+      - name: Install CJK fonts for preview images
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk
       - run: npm test && npm run build
       - name: Exercise the production build on desktop and mobile
         run: |
@@ -69,5 +74,27 @@ jobs:
           mode=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type 2>/dev/null || true)
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
           if [ -z "$mode" ]; then echo "::notice::Static site is ready on gh-pages. Enable Pages in Settings to use the github.io URL."; fi
+      - name: Request a build for branch-based Pages
+        if: steps.enabled.outputs.mode == 'legacy'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
       - uses: actions/deploy-pages@v4
         if: steps.enabled.outputs.mode == 'workflow'
+
+  check-live:
+    runs-on: ubuntu-latest
+    needs: pages
+    if: always() && needs.pages.result != 'skipped'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - name: Test the public website and the browser clipboard
+        env:
+          LIVE_SITE: https://isbenny.github.io/benny-ui/
+        run: npx playwright test --reporter=line --workers=1

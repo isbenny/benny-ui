@@ -3,12 +3,15 @@ test.use({channel:'chrome',permissions:['clipboard-read','clipboard-write']})
 test('component gallery, multi-select, custom prompt and mobile',async({page})=>{
  const errors=[]
  page.on('pageerror',e=>errors.push(e.message))
- await page.goto('http://localhost:4173/')
+ const live=process.env.LIVE_SITE
+ const result=await page.goto(live || 'http://localhost:4173/')
+ expect(result.status()).toBe(200)
+ console.log('Verified response',result.url(),result.status())
  const btn=name=>page.getByRole('button',{name,exact:true})
  const list=page.locator('aside .row button')
  await expect(list).toHaveCount(11)
  await expect(page.locator('.board')).toBeVisible()
- await page.screenshot({path:'dist/preview.png',animations:'disabled'})
+ if(!live)await page.screenshot({path:'dist/preview.png',animations:'disabled'})
  await page.getByLabel('统计周期').selectOption('1')
  await list.nth(1).click();await btn('成功').click()
  await expect(page.getByText('草稿已保存')).toBeVisible()
@@ -45,7 +48,7 @@ test('component gallery, multi-select, custom prompt and mobile',async({page})=>
  for(let i=0;i<11;i++){
   await btn('下一个组件').click()
   await expect(page.locator('.preview .card')).toBeVisible()
-  if(i===0)await page.screenshot({path:'dist/mobile.png',animations:'disabled'})
+  if(i===0&&!live)await page.screenshot({path:'dist/mobile.png',animations:'disabled'})
   expect(await page.locator('main').evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(1)
  }
  expect(errors).toEqual([])
