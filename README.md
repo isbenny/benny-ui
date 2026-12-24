@@ -2,9 +2,13 @@
 
 [打开组件实验室](https://isbenny.github.io/benny-ui/) · [查看原始组件索引](./Benny-UI-Index.md) · [选择与提示词规则](./src/catalog.js)
 
-**先试手感，再选组件，把页面要求一次交给 AI。** 为 React 项目准备的中文交互预览与提示词工具。
+在浏览器里试用 11 个 React 组件与布局示例，勾选喜欢的交互，生成可直接交给 AI 编程助手的中文页面需求。
 
-## 试一次
+[![Benny UI 组件实验室桌面预览](https://raw.githubusercontent.com/isbenny/benny-ui/gh-pages/preview.png)](https://isbenny.github.io/benny-ui/)
+
+[手机预览图](https://raw.githubusercontent.com/isbenny/benny-ui/gh-pages/mobile.png) · [自动化验收](https://github.com/isbenny/benny-ui/actions/workflows/pages.yml)
+
+## 如何使用
 
 1. 点左侧名称试用，或按 `/` 搜索编号、中文名称和包名。手机上点「组件列表」。
 2. 勾选要用的组件。首次访问预选「后台布局、数字滚动、数据表格」，预览其他组件时保留当前组合。
@@ -29,7 +33,7 @@
 | 09 | [TanStack Table](https://isbenny.github.io/benny-ui/#09) | 搜索、排序、分页与跨页勾选 |
 | 10 | [Floating UI](https://isbenny.github.io/benny-ui/#10) | 鼠标悬停、点击和键盘聚焦 |
 
-## 数据与边界
+## 示例数据与隐私
 
 浏览器本地只保存勾选编号。示例采用演示数据，文件仅显示名称和大小，验证码仅体验输入。请勿填写真实验证码。页面需求在浏览器内组合，不调用模型服务，刷新后需要重新填写。浏览器限制剪贴板时可手动复制。
 
